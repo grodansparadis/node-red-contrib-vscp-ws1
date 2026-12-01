@@ -46,7 +46,7 @@ test('nodes run in Node-RED with credentials and a wired flow',
     for (const socket of server.clients) {
       socket.send('E;0,10,6,0,,0,00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:01,42');
     }
-    assert.equal((await event).payload.vscpclass, 10);
+    assert.equal((await event).payload.class, 10);
     helper.getNode('out').receive({payload: {vscpclass: 30, vscptype: 5}});
     while (!sent && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 10));
     assert.match(sent || '', /^E;0,30,5,/);
